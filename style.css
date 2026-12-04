@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,figure,ol,ul{margin:0 0 16px}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+address{font-style:normal}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.demo{margin:0;padding:5px 14px;background:#111;color:#ddd;font:12px/1.5 system-ui,sans-serif;text-align:center}
+.menu{display:none;padding:8px 14px;border:1px solid currentColor;background:none;font-weight:700}
+/* calendário e formulário (estrutura) */
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.booking-grid>*{min-width:0}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:700}
+.cal-top span:first-letter{text-transform:uppercase}
+.cal-top button{width:40px;height:40px;margin-left:6px;border:1px solid currentColor;background:none;font-size:20px}
+.cal-top button:disabled{opacity:.25;cursor:default}
+.cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-week{margin-bottom:6px;font-size:12px;opacity:.6}
+.cal-days button{height:42px;padding:0;border:1px solid transparent;background:none}
+.cal-days button:hover:not(:disabled){border-color:currentColor}
+.cal-days button:disabled{opacity:.28;cursor:not-allowed}
+.cal-days button.hold{opacity:1;background:#f6e2a8;color:#6e5210}
+.cal-days button.busy{opacity:1;background:#f1c9c4;color:#8d2f23;text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:12px;opacity:.8}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid currentColor}
+.legend i.hold{background:#f6e2a8}.legend i.busy{background:#e8a59c}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields label{min-width:0;font-size:13px;font-weight:700}
+.fields .full{grid-column:1/-1}
+.fields input,.fields select,.fields textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:10px 12px;border:1px solid #8888;border-radius:0;background:#fff;color:#171717;font-size:16px;font-weight:400}
+#selected-date{margin:0 0 16px;font-weight:700}
+#form-status{margin:12px 0 0;font-weight:700}
+#form-status:empty{display:none}
+.fine{margin:10px 0 0;font-size:12px;opacity:.75}
+iframe{display:block;width:100%;border:0;background:#ccc}
+.zap{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;box-shadow:0 6px 20px #0006}
+.zap svg{width:30px;height:30px}
+footer{padding-bottom:90px!important}
+@media (max-width:820px){
+  .menu{display:block}
+  #nav{display:none!important}
+  #nav.open{display:flex!important;flex-direction:column;align-items:flex-start;flex-basis:100%;gap:14px;padding:14px 0 18px}
+  .booking-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 28px)}
+  .fields{grid-template-columns:1fr}.fields .full{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== Febracis Espaços Corporativos ===== */
+body{background:#fff;color:#0c1220;font-family:'Archivo',sans-serif}
+h1,h2{font-weight:700;font-stretch:80%;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.4vw,92px);line-height:.98;max-width:15ch;margin:0}
+h2{font-size:34px}
+.top{border-bottom:1px solid #0c1220}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;line-height:1;text-decoration:none}
+.brand small{font-size:11px;font-weight:500}.brand svg{width:30px;height:30px;color:#1650c7}
+#nav{display:flex;gap:32px;font-size:14px}#nav a{text-decoration:none}#nav a:hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:8fr 4fr;gap:32px;padding:72px 0 56px;align-items:end}
+.lead>*{min-width:0}
+.facts p{margin:0;padding:12px 0;border-top:1px solid #0c1220;font-size:14px}
+.facts b{display:block;font-size:12px;color:#1650c7}
+.cta,.send{display:block;width:100%;padding:16px 18px;border:0;background:#1650c7;color:#fff;font-weight:700;text-align:left;text-decoration:none}
+.wide{width:100%;height:clamp(260px,56vh,560px);object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.formats,.imgs,.where{display:grid;grid-template-columns:3fr 9fr;gap:32px;padding:80px 0;border-bottom:1px solid #0c1220}
+.formats>*,.imgs>*,.where>*{min-width:0}
+summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(24px,3.4vw,44px);font-weight:600;font-stretch:75%;cursor:pointer;list-style:none;border-top:1px solid #c9ced8}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:#1650c7}details[open] summary:after{content:"–"}
+details[open] summary{color:#1650c7}details p{max-width:560px;padding-bottom:12px}
+#gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}#gallery-grid figure{margin:0}
+#gallery-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);transition:filter .4s}#gallery-grid img:hover{filter:none}
+#gallery-grid figcaption{padding-top:8px;font-size:13px;border-bottom:1px solid #0c1220;padding-bottom:8px}
+.request{padding:80px 0;background:#0b2d5c;color:#fff}
+.request h2{font-size:clamp(40px,6vw,80px)}
+.request .send{background:#fff;color:#0b2d5c;margin-top:16px}
+.cal-days button[aria-pressed=true]{background:#fff;color:#0b2d5c;font-weight:800}
+.where{border:0}.where address{font-size:24px;margin-bottom:10px}
+.links{display:flex;gap:24px;flex-wrap:wrap}.links button{padding:0;border:0;background:none;text-decoration:underline}
+footer{padding-top:22px;border-top:8px solid #0b2d5c;font-size:13px}
+@media(max-width:820px){.lead,.formats,.imgs,.where{grid-template-columns:1fr}.formats,.imgs,.where{padding:52px 0}#gallery-grid{grid-template-columns:1fr}}
